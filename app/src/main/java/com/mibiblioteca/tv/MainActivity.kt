@@ -91,13 +91,18 @@ class MainActivity : ComponentActivity() {
             Surface(modifier = Modifier.fillMaxSize(), color = Color.Black) {
                 when (pantalla) {
                     "ajustes" -> PantallaAjustes(onVolver = { pantalla = "biblioteca" })
-                    "detalle" -> seleccionada?.let { g ->
-                        PantallaDetalle(
-                            group = g,
-                            onVolver = { pantalla = "biblioteca" },
-                            onReproducir = { files, i -> reproducir(files, i) }
-                        )
-                    } ?: pantalla = "biblioteca"
+                    "detalle" -> {
+                        val g = seleccionada
+                        if (g != null) {
+                            PantallaDetalle(
+                                group = g,
+                                onVolver = { pantalla = "biblioteca" },
+                                onReproducir = { files, i -> reproducir(files, i) }
+                            )
+                        } else {
+                            pantalla = "biblioteca"
+                        }
+                    }
                     else -> PantallaBiblioteca(
                         onAjustes = { pantalla = "ajustes" },
                         onAbrir = { g -> seleccionada = g; pantalla = "detalle" },
